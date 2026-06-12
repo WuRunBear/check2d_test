@@ -1,29 +1,29 @@
-import { useState, useEffect } from 'react';
+import { computed, ref, watchEffect } from "vue";
 
-type Theme = 'light' | 'dark';
+type Theme = "light" | "dark";
+
+const theme = ref<Theme>("dark");
+
+function initTheme() {
+  const savedTheme = localStorage.getItem("theme") as Theme | null;
+  if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+theme.value = initTheme();
+
+watchEffect(() => {
+  document.documentElement.classList.remove("light", "dark");
+  document.documentElement.classList.add(theme.value);
+  localStorage.setItem("theme", theme.value);
+});
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme) {
-      return savedTheme;
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
-
-  useEffect(() => {
-    document.documentElement.classList.remove('light', 'dark');
-    document.documentElement.classList.add(theme);
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+  const isDark = computed(() => theme.value === "dark");
 
   const toggleTheme = () => {
-    setTheme(prevTheme => prevTheme === 'light' ? 'dark' : 'light');
+    theme.value = theme.value === "dark" ? "light" : "dark";
   };
 
-  return {
-    theme,
-    toggleTheme,
-    isDark: theme === 'dark'
-  };
-} 
+  return { theme, toggleTheme, isDark };
+}
