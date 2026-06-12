@@ -1,5 +1,5 @@
 <template>
-  <div class="h-screen bg-zinc-950 text-zinc-100">
+  <div class="bg-zinc-950 text-zinc-100">
     <TopNav />
     <RouterView />
   </div>
