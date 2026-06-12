@@ -1,5 +1,5 @@
 <template>
-  <div class="w-[360px] shrink-0 border-l border-zinc-800 bg-zinc-950/40">
+  <div class="flex h-full w-[360px] shrink-0 flex-col border-l border-zinc-800 bg-zinc-950/40">
     <div class="flex h-14 items-center justify-between border-b border-zinc-800 px-4">
       <div class="text-sm font-medium text-zinc-100">检查器</div>
       <div class="flex items-center gap-2 text-xs text-zinc-400">
@@ -8,7 +8,7 @@
       </div>
     </div>
 
-    <div class="h-[calc(100vh-56px)] overflow-auto p-4">
+    <div class="min-h-0 flex-1 overflow-auto p-4">
       <div class="text-xs font-medium text-zinc-400">对象</div>
       <div class="mt-2 grid gap-2">
         <div v-if="store.bodies.length === 0" class="rounded-xl border border-zinc-800 bg-zinc-900/30 p-3 text-sm text-zinc-400">
@@ -229,4 +229,3 @@ function setScale(axis: "x" | "y", raw: string) {
   body.setScale(axis === "x" ? next : body.scaleX, axis === "y" ? next : body.scaleY, true);
 }
 </script>
-
